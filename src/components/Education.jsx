@@ -29,11 +29,7 @@ export default function Education() {
             Academic <span className="gradient-text">foundation</span>.
           </h2>
           <p className="mt-3 text-sm text-[var(--text-secondary)] sm:text-base">
-            Replace the bracketed institution and period placeholders inside{' '}
-            <code className="rounded bg-slate-900/10 px-1.5 py-0.5 font-mono text-xs dark:bg-white/10">
-              src/data/portfolioData.js
-            </code>{' '}
-            with your exact college details.
+            Computer Science Engineering journey in Kolhapur, alongside active student chapter involvement.
           </p>
         </motion.div>
 

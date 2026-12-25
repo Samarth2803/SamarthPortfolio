@@ -26,9 +26,10 @@ export const PROFILE = {
   linkedinUrl: import.meta.env.VITE_LINKEDIN_URL || 'https://www.linkedin.com/in/samarthpowar28',
   email: import.meta.env.VITE_CONTACT_EMAIL || 'samarthpowar01@gmail.com',
 
-  // Place your real resume PDF at /public/resume.pdf to enable instant download.
+  // Official resume PDF served directly from /public/resume.pdf.
   resumePath: '/resume.pdf',
-  resumeLastUpdated: 'Placeholder — upload public/resume.pdf',
+  resumeFileName: 'Samarth_Powar_Resume.pdf',
+  resumeLastUpdated: 'Verified PDF · Ready to download',
 
   // Optional Contact Form integrations (NEVER produces fake success messages).
   contactConfig: {
@@ -151,16 +152,32 @@ export const EXPERIENCE_ITEMS = [
 
 export const EDUCATION_ITEMS = [
   {
-    id: 'btech-cse',
-    degree: 'B.Tech – Computer Science Engineering',
-    institution: '[Your College / University Name — Editable]',
-    period: '[Academic Period, e.g., 2023 – 2027]',
+    id: 'be-cse',
+    degree: 'Bachelor of Engineering (B.E.) in Computer Science',
+    institution: 'D.Y. Patil School of Engineering & Management, Kolhapur',
+    period: '2023 – 2027',
     location: 'Kolhapur, Maharashtra',
     focus: [
       'Core coursework spanning programming, databases (SQL), computer networks, and software engineering.',
+      'Member, Computer Society of India (CSI) Student Chapter and Web Development Club.',
       'Hands-on exploration in Cybersecurity, Python, Artificial Intelligence, and Full Stack Web Development.',
-      'Applied academic and personal engineering projects published publicly on GitHub.',
     ],
+  },
+  {
+    id: 'hsc',
+    degree: 'Higher Secondary Certificate (HSC, 12th)',
+    institution: 'Vivekanand College, Kolhapur',
+    period: '2021 – 2023',
+    location: 'Kolhapur, Maharashtra',
+    focus: ['Completed Higher Secondary education in Kolhapur.'],
+  },
+  {
+    id: 'ssc',
+    degree: 'Secondary School Certificate (SSC, 10th)',
+    institution: 'Tavanappa Patne Highschool, Kolhapur',
+    period: '2020 – 2021',
+    location: 'Kolhapur, Maharashtra',
+    focus: ['Completed Secondary School education in Kolhapur.'],
   },
 ];
 
