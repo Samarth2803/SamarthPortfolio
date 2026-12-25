@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { Menu, X, Sun, Moon, Github } from 'lucide-react';
+import { Menu, X, Sun, Moon, Github, Search } from 'lucide-react';
 import { PROFILE } from '../data/portfolioData';
 
 const NAV_ITEMS = [
@@ -13,7 +13,7 @@ const NAV_ITEMS = [
   { id: 'contact', label: 'Contact' },
 ];
 
-export default function Navbar({ activeSection, isDark, toggleTheme }) {
+export default function Navbar({ activeSection, isDark, toggleTheme, onOpenPalette }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -83,6 +83,20 @@ export default function Navbar({ activeSection, isDark, toggleTheme }) {
 
           {/* Right Actions */}
           <div className="flex items-center gap-1.5">
+            <button
+              type="button"
+              onClick={onOpenPalette}
+              aria-label="Open command palette (Ctrl+K)"
+              title="Command Palette (Ctrl+K / ⌘K)"
+              className="hidden h-9 items-center gap-2 rounded-full border border-slate-300/60 bg-slate-900/5 px-3 text-xs font-medium text-[var(--text-secondary)] transition hover:border-cyan-400/50 hover:text-[var(--text-primary)] dark:border-white/10 dark:bg-white/5 sm:inline-flex"
+            >
+              <Search className="h-3.5 w-3.5" />
+              <span className="hidden xl:inline">Search</span>
+              <kbd className="rounded border border-slate-300/70 bg-white/60 px-1.5 py-0.5 font-mono text-[10px] leading-none text-[var(--text-muted)] dark:border-white/10 dark:bg-white/5">
+                ⌘K
+              </kbd>
+            </button>
+
             <button
               type="button"
               onClick={toggleTheme}
