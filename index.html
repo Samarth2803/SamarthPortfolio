@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en" class="dark scroll-smooth">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Samarth Suresh Powar — Full Stack Developer, B.Tech CSE Student, and Cybersecurity Intern at Walstar Media. Building secure, modern web apps with Python, SQL, React, and AI."
+    />
+    <meta
+      name="keywords"
+      content="Samarth Suresh Powar, Full Stack Developer, Cybersecurity Intern, Walstar Media, Python, SQL, React, AI, Portfolio, Kolhapur"
+    />
+    <meta name="author" content="Samarth Suresh Powar" />
+    <meta name="theme-color" content="#04060c" />
+
+    <!-- Open Graph / Social Preview -->
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content="Samarth Suresh Powar — Full Stack Developer" />
+    <meta
+      property="og:description"
+      content="B.Tech CSE Student & Cybersecurity Intern at Walstar Media. Exploring Cybersecurity, Python, SQL, Artificial Intelligence & Full Stack Development."
+    />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Samarth Suresh Powar — Full Stack Developer" />
+    <meta
+      name="twitter:description"
+      content="Premium developer portfolio featuring live GitHub projects across Cybersecurity, AI/ML, Python, and Full Stack Web Development."
+    />
+
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Space+Grotesk:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <title>Samarth Suresh Powar — Full Stack Developer</title>
+
+    <!-- Prevent theme flash: dark mode by default -->
+    <script>
+      (function () {
+        try {
+          var saved = localStorage.getItem('samarth-portfolio-theme');
+          if (saved === 'light') {
+            document.documentElement.classList.remove('dark');
+            document.querySelector('meta[name="theme-color"]').setAttribute('content', '#f4f7fb');
+          } else {
+            document.documentElement.classList.add('dark');
+          }
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
+</html>
