@@ -22,10 +22,9 @@ export const PROFILE = {
   githubUrl: 'https://github.com/Samarth2803',
   avatarUrl: 'https://avatars.githubusercontent.com/u/280660275?v=4',
 
-  // Optional editable profile links — read from .env if set, or edit here directly.
-  // Empty strings are intentionally shown as clearly labeled placeholders instead of broken links.
-  linkedinUrl: import.meta.env.VITE_LINKEDIN_URL || '',
-  email: import.meta.env.VITE_CONTACT_EMAIL || '',
+  // Verified profile links (still overridable via .env if desired).
+  linkedinUrl: import.meta.env.VITE_LINKEDIN_URL || 'https://www.linkedin.com/in/samarthpowar28',
+  email: import.meta.env.VITE_CONTACT_EMAIL || 'samarthpowar01@gmail.com',
 
   // Place your real resume PDF at /public/resume.pdf to enable instant download.
   resumePath: '/resume.pdf',

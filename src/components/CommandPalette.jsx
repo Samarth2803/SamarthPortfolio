@@ -78,6 +78,27 @@ export default function CommandPalette({
         icon: Github,
         external: PROFILE.githubUrl,
       },
+      {
+        id: 'open-linkedin',
+        label: 'Open LinkedIn Profile',
+        group: 'Actions',
+        icon: ExternalLink,
+        external: PROFILE.linkedinUrl,
+      },
+      {
+        id: 'copy-email',
+        label: `Copy Email (${PROFILE.email})`,
+        group: 'Actions',
+        icon: Copy,
+        run: async () => {
+          try {
+            await navigator.clipboard.writeText(PROFILE.email);
+            onNotify?.(`Copied ${PROFILE.email}`);
+          } catch {
+            onNotify?.(PROFILE.email);
+          }
+        },
+      },
     ];
 
     const projectItems = repos.map((repo) => ({

@@ -60,6 +60,8 @@ export default function InteractiveTerminal({ repos = [], onToggleTheme, isDark 
         `degree   : B.Tech Computer Science Engineering`,
         `location : ${PROFILE.location}`,
         `github   : ${PROFILE.githubUrl}`,
+        `linkedin : ${PROFILE.linkedinUrl}`,
+        `email    : ${PROFILE.email}`,
       ];
     } else if (cmd === 'skills') {
       lines = SKILL_CATEGORIES.map((c) => `${c.title.padEnd(14, ' ')}: ${c.skills.join(', ')}`);

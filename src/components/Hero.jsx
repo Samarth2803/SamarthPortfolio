@@ -7,6 +7,7 @@ import {
   Download,
   Github,
   Linkedin,
+  Mail,
   MapPin,
   ShieldCheck,
   Sparkles,
@@ -208,27 +209,25 @@ export default function Hero({ repoCount }) {
               GitHub
             </a>
 
-            {PROFILE.linkedinUrl ? (
-              <a
-                href={PROFILE.linkedinUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                aria-label="LinkedIn profile"
-                className="glass-card glass-card-interactive inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              >
-                <Linkedin className="h-4 w-4 text-blue-500 dark:text-blue-400" />
-                LinkedIn
-              </a>
-            ) : (
-              <a
-                href="#contact"
-                title="Add your LinkedIn URL in src/data/portfolioData.js"
-                className="glass-card glass-card-interactive inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-              >
-                <Linkedin className="h-4 w-4 text-blue-500 dark:text-blue-400" />
-                LinkedIn (Add URL)
-              </a>
-            )}
+            <a
+              href={PROFILE.linkedinUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label="LinkedIn profile"
+              className="glass-card glass-card-interactive inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            >
+              <Linkedin className="h-4 w-4 text-blue-500 dark:text-blue-400" />
+              LinkedIn
+            </a>
+
+            <a
+              href={`mailto:${PROFILE.email}`}
+              aria-label="Email Samarth Powar"
+              className="glass-card glass-card-interactive inline-flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
+            >
+              <Mail className="h-4 w-4 text-purple-500 dark:text-purple-400" />
+              Email
+            </a>
 
             <span className="inline-flex items-center gap-1.5 px-2 text-xs text-[var(--text-muted)]">
               <MapPin className="h-3.5 w-3.5" />
