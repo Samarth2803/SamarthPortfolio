@@ -182,6 +182,79 @@ export const EDUCATION_ITEMS = [
 ];
 
 /**
+ * Verified certificates & credentials.
+ * - Codec Technologies internship certificate PDF is stored locally in /public/certificates/.
+ * - Other entries come directly from the uploaded resume PDF; drop their PDFs into
+ *   /public/certificates/ and set `pdfUrl` whenever ready.
+ */
+export const CERTIFICATES = [
+  {
+    id: 'codec-python-intern',
+    title: 'Python Developer Intern — Certificate of Internship',
+    issuer: 'Codec Technologies Pvt. Ltd.',
+    category: 'Internship',
+    date: 'Sep 30, 2026 – Nov 1, 2026',
+    duration: '1 Month',
+    credentialId: 'CORPORATE6759d549ce59e1733940553',
+    credentialLabel: 'AICTE ID',
+    accreditation: 'AICTE & ICAC Approved · Google for Education Partner',
+    signatory: 'Dr. Anurag Shrivastava, Program Manager',
+    description:
+      'Completed a 1-month AICTE & ICAC approved industrial training and internship program as a Python Developer Intern.',
+    pdfUrl: '/certificates/codec-python-developer-intern.pdf',
+    fileName: 'Samarth_Powar_Codec_Python_Intern_Certificate.pdf',
+    featured: true,
+    tags: ['Python', 'AICTE Approved', 'Internship', 'Industrial Training'],
+  },
+  {
+    id: 'eduskills-java-fullstack',
+    title: 'Full Stack Java Developer',
+    issuer: 'EduSkills',
+    category: 'Certification',
+    date: 'Listed on Resume',
+    description: 'Certified in Full Stack Java Development as documented on Samarth’s resume.',
+    pdfUrl: null,
+    featured: false,
+    tags: ['Java', 'Full Stack'],
+  },
+  {
+    id: 'nptel-cloud-computing',
+    title: 'Cloud Computing',
+    issuer: 'NPTEL',
+    category: 'Certification',
+    date: 'Listed on Resume',
+    description: 'NPTEL certification covering core Cloud Computing concepts and architectures.',
+    pdfUrl: null,
+    featured: false,
+    tags: ['Cloud Computing', 'NPTEL'],
+  },
+  {
+    id: 'nptel-dbms',
+    title: 'Database Management Systems (DBMS)',
+    issuer: 'NPTEL',
+    category: 'Certification',
+    date: 'Listed on Resume',
+    description: 'NPTEL certification in relational database design, normalization, and DBMS fundamentals.',
+    pdfUrl: null,
+    featured: false,
+    tags: ['DBMS', 'SQL', 'NPTEL'],
+  },
+  {
+    id: 'hackerrank-sql',
+    title: 'SQL (Basic, Intermediate, Advanced)',
+    issuer: 'HackerRank',
+    category: 'Certification',
+    date: 'Listed on Resume',
+    description: 'HackerRank SQL skill certifications across Basic, Intermediate, and Advanced tiers.',
+    pdfUrl: null,
+    featured: false,
+    tags: ['SQL', 'HackerRank'],
+  },
+];
+
+export const CERTIFICATE_FILTERS = ['All', 'Internship', 'Certification'];
+
+/**
  * Curated metadata enrichment strictly mapped to VERIFIED real GitHub repositories
  * currently hosted on https://github.com/Samarth2803.
  * Only used to enrich repositories returned LIVE by the GitHub REST API — never creates fake repos.

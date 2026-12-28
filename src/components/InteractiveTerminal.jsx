@@ -1,9 +1,9 @@
 import { useRef, useState } from 'react';
 import { motion } from 'framer-motion';
 import { Terminal as TerminalIcon } from 'lucide-react';
-import { PROFILE, SKILL_CATEGORIES } from '../data/portfolioData';
+import { PROFILE, SKILL_CATEGORIES, CERTIFICATES } from '../data/portfolioData';
 
-const QUICK_COMMANDS = ['help', 'whoami', 'skills', 'projects', 'experience', 'clear'];
+const QUICK_COMMANDS = ['help', 'whoami', 'skills', 'projects', 'certificates', 'clear'];
 
 /**
  * Lightweight interactive developer terminal embedded inside About section.
@@ -47,8 +47,9 @@ export default function InteractiveTerminal({ repos = [], onToggleTheme, isDark 
         '  whoami      -> Developer profile summary',
         '  skills      -> Categorized technical toolkit',
         '  projects    -> Live public GitHub repositories',
-        '  experience  -> Internship & current focus',
-        '  theme       -> Toggle dark / light mode',
+        '  experience   -> Internship & current focus',
+        '  certificates -> Verified certificates & credentials',
+        '  theme        -> Toggle dark / light mode',
         '  github      -> Open github.com/Samarth2803',
         '  clear       -> Clear console output',
       ];
@@ -77,6 +78,10 @@ export default function InteractiveTerminal({ repos = [], onToggleTheme, isDark 
         '• Risk assessment & clear technical documentation',
         '• Practical security learning alongside full-stack dev',
       ];
+    } else if (cmd === 'certificates' || cmd === 'certs') {
+      lines = CERTIFICATES.map(
+        (c, i) => `[${i + 1}] ${c.title} — ${c.issuer}${c.pdfUrl ? ' (PDF ready)' : ''}`
+      );
     } else if (cmd === 'theme') {
       onToggleTheme?.();
       lines = [`Switched theme to ${isDark ? 'light' : 'dark'} mode.`];

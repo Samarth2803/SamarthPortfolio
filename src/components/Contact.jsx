@@ -122,7 +122,7 @@ export default function Contact() {
           className="mb-12 max-w-2xl"
         >
           <span className="font-mono text-xs font-medium uppercase tracking-[0.2em] text-cyan-600 dark:text-cyan-400">
-            07 · Contact
+            08 · Contact
           </span>
           <h2 className="mt-3 font-display text-3xl font-bold tracking-tight text-[var(--text-primary)] sm:text-4xl">
             Let&apos;s build something <span className="gradient-text">meaningful</span>.

@@ -8,6 +8,7 @@ import {
   Briefcase,
   FolderGit2,
   GraduationCap,
+  Award,
   FileText,
   Mail,
   Sun,
@@ -42,6 +43,7 @@ export default function CommandPalette({
       { id: 'experience', label: 'Go to Experience', group: 'Navigate', icon: Briefcase, href: '#experience' },
       { id: 'projects', label: 'Go to Projects', group: 'Navigate', icon: FolderGit2, href: '#projects' },
       { id: 'education', label: 'Go to Education', group: 'Navigate', icon: GraduationCap, href: '#education' },
+      { id: 'certificates', label: 'Go to Certificates', group: 'Navigate', icon: Award, href: '#certificates' },
       { id: 'resume', label: 'Go to Resume', group: 'Navigate', icon: FileText, href: '#resume' },
       { id: 'contact', label: 'Go to Contact', group: 'Navigate', icon: Mail, href: '#contact' },
     ];
