@@ -158,7 +158,7 @@ export default function Certificates({ onNotify }) {
                         </div>
                         <div className="min-w-0">
                           <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-300">
-                            Certificate of Internship
+                            {cert.subtitle || 'Certificate of Internship'}
                           </div>
                           <div className="mt-0.5 truncate font-display text-base font-bold text-white">
                             {cert.issuer}
@@ -183,6 +183,11 @@ export default function Certificates({ onNotify }) {
                         <span className="rounded-full border border-cyan-400/30 bg-cyan-500/10 px-3 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-cyan-600 dark:text-cyan-300">
                           {cert.category}
                         </span>
+                        {cert.grade && (
+                          <span className="rounded-full border border-amber-400/35 bg-amber-500/15 px-3 py-0.5 font-mono text-[10px] font-semibold uppercase tracking-wider text-amber-700 dark:text-amber-300">
+                            Grade: {cert.grade}
+                          </span>
+                        )}
                         <span className="inline-flex items-center gap-1.5 text-xs text-[var(--text-muted)]">
                           <Calendar className="h-3.5 w-3.5 text-indigo-500 dark:text-indigo-400" />
                           {cert.date}
@@ -200,21 +205,37 @@ export default function Certificates({ onNotify }) {
                         {cert.description}
                       </p>
 
-                      {/* Credential ID Copy Pill */}
-                      {cert.credentialId && (
+                      {/* Credential ID Copy Pill(s) */}
+                      {(cert.credentialId || cert.studentId) && (
                         <div className="mt-5 flex flex-wrap items-center gap-2">
-                          <button
-                            type="button"
-                            onClick={() => handleCopyId(cert.credentialLabel, cert.credentialId)}
-                            title="Click to copy credential ID"
-                            className="inline-flex max-w-full items-center gap-2 rounded-xl border border-slate-300/60 bg-slate-900/[0.04] px-3.5 py-2 font-mono text-[11px] text-[var(--text-primary)] transition hover:border-cyan-400/50 hover:bg-cyan-500/10 dark:border-white/10 dark:bg-white/[0.04]"
-                          >
-                            <span className="shrink-0 font-semibold text-cyan-600 dark:text-cyan-400">
-                              {cert.credentialLabel}:
-                            </span>
-                            <span className="truncate">{cert.credentialId}</span>
-                            <Copy className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" />
-                          </button>
+                          {cert.credentialId && (
+                            <button
+                              type="button"
+                              onClick={() => handleCopyId(cert.credentialLabel, cert.credentialId)}
+                              title="Click to copy credential ID"
+                              className="inline-flex max-w-full items-center gap-2 rounded-xl border border-slate-300/60 bg-slate-900/[0.04] px-3.5 py-2 font-mono text-[11px] text-[var(--text-primary)] transition hover:border-cyan-400/50 hover:bg-cyan-500/10 dark:border-white/10 dark:bg-white/[0.04]"
+                            >
+                              <span className="shrink-0 font-semibold text-cyan-600 dark:text-cyan-400">
+                                {cert.credentialLabel}:
+                              </span>
+                              <span className="truncate">{cert.credentialId}</span>
+                              <Copy className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" />
+                            </button>
+                          )}
+                          {cert.studentId && (
+                            <button
+                              type="button"
+                              onClick={() => handleCopyId('Student ID', cert.studentId)}
+                              title="Click to copy Student ID"
+                              className="inline-flex max-w-full items-center gap-2 rounded-xl border border-slate-300/60 bg-slate-900/[0.04] px-3.5 py-2 font-mono text-[11px] text-[var(--text-primary)] transition hover:border-purple-400/50 hover:bg-purple-500/10 dark:border-white/10 dark:bg-white/[0.04]"
+                            >
+                              <span className="shrink-0 font-semibold text-purple-600 dark:text-purple-400">
+                                Student ID:
+                              </span>
+                              <span className="truncate">{cert.studentId}</span>
+                              <Copy className="h-3.5 w-3.5 shrink-0 text-[var(--text-muted)]" />
+                            </button>
+                          )}
                         </div>
                       )}
 
@@ -266,9 +287,9 @@ export default function Certificates({ onNotify }) {
           ))}
         </AnimatePresence>
 
-        {/* Additional Certifications Grid (verified from uploaded resume) */}
+        {/* Additional Certifications Grid */}
         {standardCerts.length > 0 && (
-          <motion.div layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+          <motion.div layout className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
             <AnimatePresence mode="popLayout">
               {standardCerts.map((cert, idx) => (
                 <motion.div
@@ -287,19 +308,42 @@ export default function Certificates({ onNotify }) {
                       <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-indigo-400/30 bg-gradient-to-br from-indigo-500/20 to-purple-500/20 text-indigo-500 dark:text-indigo-300">
                         <BadgeCheck className="h-5 w-5" />
                       </div>
-                      <span className="rounded-full border border-slate-300/60 bg-slate-900/5 px-2.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)] dark:border-white/10 dark:bg-white/[0.04]">
-                        {cert.issuer}
-                      </span>
+                      <div className="flex items-center gap-1.5">
+                        {cert.pdfUrl && (
+                          <span className="inline-flex items-center gap-1 rounded-full border border-emerald-400/35 bg-emerald-500/10 px-2 py-0.5 font-mono text-[9px] font-semibold uppercase tracking-wider text-emerald-600 dark:text-emerald-300">
+                            <FileCheck2 className="h-3 w-3" /> PDF
+                          </span>
+                        )}
+                        <span className="rounded-full border border-slate-300/60 bg-slate-900/5 px-2.5 py-0.5 font-mono text-[10px] text-[var(--text-muted)] dark:border-white/10 dark:bg-white/[0.04]">
+                          {cert.issuer}
+                        </span>
+                      </div>
                     </div>
 
                     <h3 className="font-display text-base font-semibold leading-snug text-[var(--text-primary)]">
                       {cert.title}
                     </h3>
+                    <p className="mt-1 font-mono text-[11px] text-cyan-600 dark:text-cyan-400">
+                      {cert.date}
+                    </p>
                     <p className="mt-2 flex-1 text-xs leading-relaxed text-[var(--text-secondary)]">
                       {cert.description}
                     </p>
 
-                    <div className="mt-4 flex flex-wrap gap-1.5">
+                    {cert.credentialId && (
+                      <button
+                        type="button"
+                        onClick={() => handleCopyId(cert.credentialLabel || 'ID', cert.credentialId)}
+                        title="Click to copy credential ID"
+                        className="mt-3 inline-flex w-fit max-w-full items-center gap-1.5 rounded-lg border border-slate-300/60 bg-slate-900/[0.03] px-2.5 py-1 font-mono text-[10px] text-[var(--text-secondary)] transition hover:border-cyan-400/50 hover:text-cyan-600 dark:border-white/10 dark:bg-white/[0.03] dark:hover:text-cyan-300"
+                      >
+                        <span className="font-semibold text-[var(--text-primary)]">{cert.credentialLabel || 'ID'}:</span>
+                        <span className="truncate">{cert.credentialId}</span>
+                        <Copy className="h-3 w-3 shrink-0" />
+                      </button>
+                    )}
+
+                    <div className="mt-3.5 flex flex-wrap gap-1.5">
                       {cert.tags.map((tag) => (
                         <span
                           key={tag}
@@ -310,17 +354,26 @@ export default function Certificates({ onNotify }) {
                       ))}
                     </div>
 
-                    <div className="mt-4 border-t border-slate-200/70 pt-3 font-mono text-[10px] text-[var(--text-muted)] dark:border-white/8">
+                    <div className="mt-4 flex items-center justify-between gap-2 border-t border-slate-200/70 pt-3 font-mono text-[11px] text-[var(--text-muted)] dark:border-white/8">
                       {cert.pdfUrl ? (
-                        <button
-                          type="button"
-                          onClick={() => setPreviewCert(cert)}
-                          className="inline-flex items-center gap-1 text-cyan-600 hover:underline dark:text-cyan-400"
-                        >
-                          <Eye className="h-3 w-3" /> Preview PDF
-                        </button>
+                        <>
+                          <button
+                            type="button"
+                            onClick={() => setPreviewCert(cert)}
+                            className="inline-flex items-center gap-1.5 font-medium text-cyan-600 transition hover:text-cyan-500 dark:text-cyan-400 dark:hover:text-cyan-300"
+                          >
+                            <Eye className="h-3.5 w-3.5" /> View PDF
+                          </button>
+                          <a
+                            href={cert.pdfUrl}
+                            download={cert.fileName}
+                            className="inline-flex items-center gap-1 text-[var(--text-secondary)] transition hover:text-[var(--text-primary)]"
+                          >
+                            <Download className="h-3.5 w-3.5" /> Save
+                          </a>
+                        </>
                       ) : (
-                        <span>{cert.date}</span>
+                        <span className="text-[10px]">{cert.date}</span>
                       )}
                     </div>
                   </TiltCard>
