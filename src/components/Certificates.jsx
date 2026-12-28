@@ -135,43 +135,43 @@ export default function Certificates({ onNotify }) {
                 className="glass-card glass-card-interactive overflow-hidden rounded-[2rem]"
               >
                 <div className="grid items-stretch lg:grid-cols-12">
-                  {/* Left: Styled Embedded PDF Thumbnail / Preview Trigger */}
-                  <div className="relative flex flex-col justify-between border-b border-slate-200/70 bg-gradient-to-br from-slate-950 via-[#0b152a] to-[#120d26] p-6 text-white dark:border-white/10 lg:col-span-5 lg:border-b-0 lg:border-r sm:p-7">
+                  {/* Left: Styled Certificate Emblem / Preview Panel (adapts cleanly to White & Dark mode) */}
+                  <div className="relative flex flex-col justify-between border-b border-slate-200/80 bg-gradient-to-br from-white via-sky-50/80 to-indigo-50/80 p-6 text-slate-900 dark:border-white/10 dark:from-slate-950 dark:via-[#0b152a] dark:to-[#120d26] dark:text-white lg:col-span-5 lg:border-b-0 lg:border-r sm:p-7">
                     <div
-                      className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-cyan-500/20 blur-3xl"
+                      className="pointer-events-none absolute -right-12 -top-12 h-44 w-44 rounded-full bg-cyan-400/20 blur-3xl dark:bg-cyan-500/20"
                       aria-hidden="true"
                     />
                     <div className="relative flex items-center justify-between gap-2">
-                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-400/35 bg-emerald-500/15 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-300">
+                      <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-500/35 bg-emerald-500/12 px-3 py-1 font-mono text-[10px] font-semibold uppercase tracking-wider text-emerald-700 dark:border-emerald-400/35 dark:bg-emerald-500/15 dark:text-emerald-300">
                         <FileCheck2 className="h-3.5 w-3.5" />
                         Verified PDF
                       </span>
-                      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-300">
+                      <span className="font-mono text-[10px] uppercase tracking-[0.16em] text-slate-500 dark:text-slate-300">
                         {cert.duration}
                       </span>
                     </div>
 
-                    <div className="relative my-6 rounded-2xl border border-white/15 bg-white/[0.04] p-5 backdrop-blur-md">
+                    <div className="relative my-6 rounded-2xl border border-slate-200/90 bg-white/80 p-5 shadow-sm backdrop-blur-md dark:border-white/15 dark:bg-white/[0.04] dark:shadow-none">
                       <div className="flex items-center gap-3">
-                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-gradient-to-br from-cyan-400/25 via-indigo-500/25 to-purple-500/25 border border-cyan-400/35 text-cyan-300">
+                        <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl border border-cyan-500/30 bg-gradient-to-br from-cyan-400/20 via-indigo-500/20 to-purple-500/20 text-indigo-600 dark:border-cyan-400/35 dark:from-cyan-400/25 dark:via-indigo-500/25 dark:to-purple-500/25 dark:text-cyan-300">
                           <Award className="h-6 w-6" />
                         </div>
                         <div className="min-w-0">
-                          <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-300">
+                          <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-cyan-700 dark:text-cyan-300">
                             {cert.subtitle || 'Certificate of Internship'}
                           </div>
-                          <div className="mt-0.5 truncate font-display text-base font-bold text-white">
+                          <div className="mt-0.5 truncate font-display text-base font-bold text-slate-900 dark:text-white">
                             {cert.issuer}
                           </div>
                         </div>
                       </div>
-                      <div className="mt-4 border-t border-white/10 pt-3 text-xs text-slate-300">
-                        Awarded to <span className="font-semibold text-white">Samarth Suresh Powar</span>
+                      <div className="mt-4 border-t border-slate-200/80 pt-3 text-xs text-slate-600 dark:border-white/10 dark:text-slate-300">
+                        Awarded to <span className="font-semibold text-slate-900 dark:text-white">Samarth Suresh Powar</span>
                       </div>
                     </div>
 
-                    <div className="relative flex items-center gap-2 text-[11px] text-slate-300">
-                      <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-400" />
+                    <div className="relative flex items-center gap-2 text-[11px] text-slate-600 dark:text-slate-300">
+                      <ShieldCheck className="h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
                       <span>{cert.accreditation}</span>
                     </div>
                   </div>

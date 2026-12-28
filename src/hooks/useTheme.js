@@ -24,7 +24,7 @@ export function useTheme() {
       if (metaTheme) metaTheme.setAttribute('content', '#04060c');
     } else {
       root.classList.remove('dark');
-      if (metaTheme) metaTheme.setAttribute('content', '#f4f7fc');
+      if (metaTheme) metaTheme.setAttribute('content', '#fafbff');
     }
 
     try {
@@ -36,5 +36,5 @@ export function useTheme() {
 
   const toggleTheme = () => setTheme((prev) => (prev === 'dark' ? 'light' : 'dark'));
 
-  return { theme, isDark: theme === 'dark', toggleTheme };
+  return { theme, isDark: theme === 'dark', setTheme, toggleTheme };
 }

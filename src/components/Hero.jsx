@@ -277,7 +277,7 @@ export default function Hero({ repoCount }) {
                 className="absolute -inset-1 rounded-[1.8rem] bg-gradient-to-tr from-cyan-400 via-indigo-500 to-purple-500 opacity-85 blur-[2px]"
                 aria-hidden="true"
               />
-              <div className="relative h-40 w-40 overflow-hidden rounded-[1.6rem] bg-slate-900 p-1 sm:h-48 sm:w-48">
+              <div className="relative h-40 w-40 overflow-hidden rounded-[1.6rem] bg-white p-1 dark:bg-slate-900 sm:h-48 sm:w-48">
                 {!avatarFailed ? (
                   <img
                     src={PROFILE.avatarUrl}

@@ -25,7 +25,7 @@ import Footer from './components/Footer';
 import BackToTop from './components/BackToTop';
 
 export default function App() {
-  const { isDark, toggleTheme } = useTheme();
+  const { isDark, setTheme, toggleTheme } = useTheme();
   const sectionIds = useMemo(
     () => [
       'home',
@@ -81,6 +81,7 @@ export default function App() {
       <Navbar
         activeSection={activeSection}
         isDark={isDark}
+        setTheme={setTheme}
         toggleTheme={toggleTheme}
         onOpenPalette={() => setPaletteOpen(true)}
       />
