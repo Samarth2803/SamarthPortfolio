@@ -72,11 +72,6 @@ export default function ImpactStrip({ repoCount }) {
       value: 'Walstar Media',
       sub: 'Cybersecurity Intern',
     },
-    {
-      label: 'Bilingual AI Built',
-      value: 'EN · मराठी',
-      sub: 'SignBridge CV Studio',
-    },
   ];
 
   return (
@@ -88,7 +83,7 @@ export default function ImpactStrip({ repoCount }) {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true, amount: 0.25 }}
           transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
-          className="glass-card grid grid-cols-2 divide-slate-200/60 overflow-hidden rounded-3xl dark:divide-white/[0.06] md:grid-cols-4 md:divide-x"
+          className="glass-card grid grid-cols-2 divide-slate-200/60 overflow-hidden rounded-3xl dark:divide-white/[0.06] md:grid-cols-3 md:divide-x"
         >
           {stats.map((stat, idx) => (
             <div
